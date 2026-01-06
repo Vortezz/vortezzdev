@@ -38,8 +38,8 @@ export function App() {
 					element={<ChangelogPage />} />
 
 				{/* Special */}
-				<Route path={"/2026"}
-					element={<NewYearPage />} />
+				{/*<Route path={"/2026"}*/}
+				{/*	element={<NewYearPage />} />*/}
 				<Route path={"*"}
 					element={<Error404Page />} />
 			</Routes>
