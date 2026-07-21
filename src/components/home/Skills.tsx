@@ -117,7 +117,7 @@ const skills: { id: string, name: string, text: string, links: { icon: string, u
 	{
 		id: "english",
 		name: "English",
-		text: "Does I really need to explain what English is? All you have to know is that English is a very important skill to have in the world of programming, and in the world in general.",
+		text: "yes.",
 		links: [
 			{ icon: "link", url: "https://en.wikipedia.org/wiki/English_language" },
 		],
