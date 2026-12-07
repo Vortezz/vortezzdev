@@ -2,7 +2,7 @@ import { Button } from "../actions/Button";
 
 import logo from "../../resources/pictures/logo.svg";
 import { ReactElement, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const notifications: {
 	id: string;
@@ -11,7 +11,33 @@ const notifications: {
 	from_date: Date;
 	to_date: Date;
 	content: ReactElement;
-}[] = [];
+}[] = [{
+	id: "ct-1-2027",
+	icon: "party",
+	color: "bg-green-600",
+	from_date: new Date("2026-11-30"),
+	to_date: new Date("2026-12-25"),
+	content: <div className={"my-auto py-4 text-white"}>The countdown until 2027 is live! Go check it out just <Link className={"font-bold"}
+		to={"/2027"}
+		onClick={() => {
+			localStorage.setItem("dismissed-notification", "ct-1-2027");
+		}}
+		rel={"noreferrer"}>here</Link>!
+	</div>,
+}, {
+	id: "ct-2-2027",
+	icon: "party",
+	color: "bg-green-600",
+	from_date: new Date("2026-12-26"),
+	to_date: new Date("2027-01-01"),
+	content: <div className={"my-auto py-4 text-white"}>Only a few days until 2027! Go check the counter just <Link className={"font-bold"}
+		to={"/2027"}
+		onClick={() => {
+			localStorage.setItem("dismissed-notification", "ct-2-2027");
+		}}
+		rel={"noreferrer"}>here</Link>!
+	</div>,
+}];
 
 export function Navbar({ withoutSpace }: { withoutSpace?: boolean }) {
 	const navigate = useNavigate();
@@ -26,11 +52,11 @@ export function Navbar({ withoutSpace }: { withoutSpace?: boolean }) {
 		})[0];
 
 	return <>
-		<div className={`w-full ${currentNotification ? "min-h-36" : "h-24"} fixed z-[40]`}>
+		<div className={`w-full ${currentNotification ? "min-h-36" : "h-24"} fixed z-40`}>
 			<div className={`h-24 bg-primary-800 dark:bg-gray-900 flex`}>
 				<div className={"w-full h-16 m-auto max-w-[calc(1536px)] flex flex-row justify-between"}>
 					<div className={"pr-8 my-auto"}>
-						<img className={"h-12 my-auto ml-[min(100%,2rem)] hover:rotate-[360deg] transition-transform"}
+						<img className={"h-12 my-auto ml-[min(100%,2rem)] hover:rotate-360 transition-transform"}
 							src={logo}
 							alt={"logo"}></img>
 					</div>
@@ -50,14 +76,14 @@ export function Navbar({ withoutSpace }: { withoutSpace?: boolean }) {
 							type={"quaternary"}
 							link={"/gallery"}
 							className={"my-auto mr-8"} />
-						{/*<Button body={<div className={"flex flex-row"}>*/}
-						{/*	<div>2026</div>*/}
-						{/*	<i className={"vr party ml-2 my-auto"}></i>*/}
-						{/*</div>}*/}
-						{/*	color={"white"}*/}
-						{/*	type={"quaternary"}*/}
-						{/*	link={"/2026"}*/}
-						{/*	className={"my-auto mr-8"} />*/}
+						<Button body={<div className={"flex flex-row"}>
+							<div>2027</div>
+							<i className={"vr party ml-2 my-auto"}></i>
+						</div>}
+							color={"white"}
+							type={"quaternary"}
+							link={"/2027"}
+							className={"my-auto mr-8"} />
 						<div className={`my-auto mr-8 text-md text-white cursor-pointer hover:rotate-45 transition-transform vr ${document.documentElement.classList.contains("dark") ? "sun" : "moon"}`}
 							onClick={(elem) => {
 								document.documentElement.classList.toggle("dark");
@@ -116,7 +142,7 @@ export function Navbar({ withoutSpace }: { withoutSpace?: boolean }) {
 				</div>
 			}
 		</div>
-		<div className={`fixed z-[8] -top-8 transition-all duration-300 ${isMenuOpen ? "translate-y-8" : "special-hide"} flex flex-col sm:hidden h-screen w-full bg-primary-800 dark:bg-gray-900`}>
+		<div className={`fixed z-8 -top-8 transition-all duration-300 ${isMenuOpen ? "translate-y-8" : "special-hide"} flex flex-col sm:hidden h-screen w-full bg-primary-800 dark:bg-gray-900`}>
 			<div className={"flex flex-col mt-[min(100%,8rem)]"}>
 				<Button body={"Home"}
 					color={"white"}
@@ -155,18 +181,18 @@ export function Navbar({ withoutSpace }: { withoutSpace?: boolean }) {
 						elem.currentTarget.classList.toggle("moon");
 						elem.currentTarget.classList.toggle("sun");
 					}}></div>
-				{/*<Button body={<div className={"flex flex-row"}>*/}
-				{/*	<div>2026</div>*/}
-				{/*	<i className={"vr party ml-2 my-auto"}></i>*/}
-				{/*</div>}*/}
-				{/*	color={"white"}*/}
-				{/*	type={"quaternary"}*/}
-				{/*	size={"large"}*/}
-				{/*	onClick={() => {*/}
-				{/*		setIsMenuOpen(false);*/}
-				{/*		navigate("/2026");*/}
-				{/*	}}*/}
-				{/*	className={"my-2 mx-auto"} />*/}
+				<Button body={<div className={"flex flex-row"}>
+					<div>2027</div>
+					<i className={"vr party ml-2 my-auto"}></i>
+				</div>}
+					color={"white"}
+					type={"quaternary"}
+					size={"large"}
+					onClick={() => {
+						setIsMenuOpen(false);
+						navigate("/2027");
+					}}
+					className={"my-2 mx-auto"} />
 				{/*<Button body={"Blog"}
 					color={"white"}
 					type={"quaternary"}
